@@ -11,9 +11,7 @@ Ein kleiner Claude-Code-Skill mit Hilfsskript: Claude führt eine **nur erweiter
 
 Updates holt `/plugin marketplace update ultragold`. Die manuelle Installation unten bleibt als Alternative.
 
-## English in short
-
-`claude-self-lern` gives Claude Code a persistent, append-only "lessons learned" file. A small Python script (`self-lern`) appends entries, searches them, and prints a SessionStart-hook text that injects the latest one-line rules into every new session. Only the Python standard library is needed (Linux/macOS). The file location is configurable via `SELF_LERN_DATEI` (default `~/.claude/self-lern/LERNEN.md`). Docs below are in German.
+English: [README.en.md](README.en.md).
 
 ## Inhalt
 
@@ -21,12 +19,26 @@ Updates holt `/plugin marketplace update ultragold`. Die manuelle Installation u
 |---|---|
 | `self-lern` | Skript: `eintrag`, `lesen`, `hook`, `selftest` |
 | `skill/SKILL.md` | Der Claude-Code-Skill |
+| `install.sh` | kopiert Skript und Skill (Linux, macOS) |
+| `tests/` | Tests, laufen auch in GitHub Actions |
 | `examples/LERNEN.md` | Beispiel-Lerndatei (erfundene Einträge) |
 | `LICENSE` | MIT |
 
 ## Installation
 
-Voraussetzung: Python 3, Claude Code.
+Voraussetzung: Python 3.9 oder neuer, Claude Code. Plugin oder manuelle Installation, nicht beides, sonst läuft der Hook doppelt.
+
+Kurzweg unter Linux und macOS:
+
+```bash
+git clone https://github.com/xXUltraGoldXx/claude-self-lern.git
+cd claude-self-lern
+./install.sh
+```
+
+Das Skript kopiert die zwei Dateien und zeigt den Hook zum Eintragen an (Schritt 3). Die `settings.json` ändert es nicht.
+
+Von Hand:
 
 1. Skript installieren:
    ```bash
@@ -106,7 +118,14 @@ Merksaetze (neueste zuletzt):
 
 - Einträge sind einzeilig pro Feld; Zeilenumbrüche werden zu Leerzeichen.
 - Keine Geheimnisse und keine Kundendaten in die Lerndatei schreiben – sie wird bei jedem Start in den Kontext geladen.
-- Das Skript benötigt nur die Python-Standardbibliothek (`fcntl` → Linux/macOS, nicht Windows).
+- Das Skript benötigt nur die Python-Standardbibliothek. Unter Windows läuft es ohne Dateisperre: zwei gleichzeitige Einträge können sich dort vermischen.
+- Die Merksätze landen bei jedem Start im Kontext. Lerndateien aus fremder Hand vorher lesen.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
 
 ## Lizenz
 
